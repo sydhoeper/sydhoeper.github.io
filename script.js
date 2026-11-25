@@ -22,6 +22,7 @@ const pageMap = {
 
     "under-the-eye": "pages/Games and Interactive Media/under-the-eye.html",
     emora: "pages/Games and Interactive Media/oracle-deck.html",
+    "emora-vr": "pages/Games and Interactive Media/emora-vr.html",
     "desire-chamber": "pages/Games and Interactive Media/desire-chamber.html",
     "buffalo-jump": "pages/Games and Interactive Media/buffalo-jump.html",
     "aria-engine": "pages/Games and Interactive Media/aria-engine.html",

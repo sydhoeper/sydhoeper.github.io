@@ -1,0 +1,89 @@
+<style>
+  .emora-vr-study { width: 100%; max-width: 980px; container: emora-vr / inline-size; }
+  .emora-vr-study h1, .emora-vr-study h2 { font-family: var(--font-display); font-optical-sizing: auto; text-wrap: balance; }
+  .emora-vr-hero, .emora-vr-section { padding: clamp(var(--space-7), 6vw, var(--space-8)) 0; }
+  .emora-vr-hero { padding-top: 0; }
+  .emora-vr-eyebrow { display: block; margin: 0 0 .85rem; color: var(--color-muted); font-size: var(--type-eyebrow-size); font-weight: var(--type-eyebrow-weight); line-height: var(--type-eyebrow-line-height); letter-spacing: var(--type-eyebrow-spacing); text-transform: uppercase; }
+  .emora-vr-hero h1 { max-width: 16ch; margin: 0 0 1.2rem; font-size: var(--type-hero-size); line-height: var(--type-hero-line-height); letter-spacing: var(--type-hero-spacing); }
+  .emora-vr-lede { max-width: 57ch; margin: 0; font-size: var(--type-lede-size); line-height: var(--type-lede-line-height); }
+  .emora-vr-video { margin: clamp(var(--space-7), 7vw, var(--space-9)) 0 0; }
+  .emora-vr-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: var(--radius-lg); background: #090909; }
+  .emora-vr-video figcaption { margin-top: var(--space-3); color: var(--color-muted); font-size: .9rem; line-height: 1.5; }
+  .emora-vr-facts, .emora-vr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(var(--space-3), 2vw, var(--space-5)); }
+  .emora-vr-facts { margin-top: clamp(var(--space-7), 6vw, var(--space-8)); }
+  .emora-vr-fact, .emora-vr-card { padding: var(--card-padding); border: var(--border-subtle); border-radius: var(--card-radius); background: var(--surface-card); box-shadow: var(--shadow-card); }
+  .emora-vr-fact strong, .emora-vr-fact span { display: block; }
+  .emora-vr-fact strong { margin-bottom: var(--space-2); font-size: 1rem; }
+  .emora-vr-fact span { color: var(--color-muted); font-size: .9rem; line-height: 1.45; }
+  .emora-vr-section { border-top: var(--border-subtle); }
+  .emora-vr-section-heading { display: grid; grid-template-columns: minmax(180px, .4fr) minmax(0, 1fr); gap: clamp(var(--space-6), 6vw, 5rem); align-items: start; }
+  .emora-vr-section-heading:has(+ *) { margin-bottom: clamp(var(--space-6), 4vw, var(--space-7)); }
+  .emora-vr-section h2 { margin: 0; font-size: var(--type-section-heading-size); line-height: var(--type-section-heading-line-height); letter-spacing: var(--type-section-heading-spacing); }
+  .emora-vr-section-heading p { max-width: 60ch; margin: 0; font-size: var(--type-section-copy-size); line-height: var(--type-section-copy-line-height); }
+  .emora-vr-card h3 { margin: 0 0 var(--space-3); font-family: var(--font-body); font-size: var(--card-heading-size); line-height: var(--card-heading-line-height); }
+  .emora-vr-card p { margin: 0; line-height: var(--type-body-line-height); }
+  .emora-vr-related { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-6); line-height: var(--type-body-line-height); }
+  @container emora-vr (max-width: 760px) { .emora-vr-cards { grid-template-columns: 1fr; } }
+  @container emora-vr (max-width: 560px) { .emora-vr-section-heading, .emora-vr-facts { grid-template-columns: 1fr; } }
+</style>
+
+<article class="emora-vr-study">
+  <header class="emora-vr-hero">
+    <span class="emora-vr-eyebrow">School Work · Worldbuilding · 2026</span>
+    <h1>The World of Emora VR Experience</h1>
+    <p class="emora-vr-lede">Bringing an imagined world into three dimensions through VR, 3D creation, and AI-assisted experimentation.</p>
+
+    <figure class="emora-vr-video">
+      <iframe src="https://player.vimeo.com/video/1249474081?dnt=1" width="1280" height="720" title="The World of Emora Walkthrough Video (Syd Hoeper 2026)" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <figcaption>The World of Emora walkthrough · 1 minute 51 seconds · <a href="https://vimeo.com/1249474081" target="_blank" rel="noopener noreferrer">Watch on Vimeo</a></figcaption>
+    </figure>
+
+    <div class="emora-vr-facts" aria-label="Project facts">
+      <div class="emora-vr-fact"><strong>Context</strong><span>School project</span></div>
+      <div class="emora-vr-fact"><strong>Format</strong><span>VR experience</span></div>
+      <div class="emora-vr-fact"><strong>Tools</strong><span>Meshy, Blender, and AI-assisted scripts</span></div>
+    </div>
+  </header>
+
+  <section class="emora-vr-section" aria-labelledby="emora-vr-goal">
+    <div class="emora-vr-section-heading">
+      <h2 id="emora-vr-goal">The goal</h2>
+      <p>I wanted to make Emora feel like a place someone could enter. This project explores how a fictional world can move beyond images and objects into an immersive, spatial experience.</p>
+    </div>
+  </section>
+
+  <section class="emora-vr-section" aria-labelledby="emora-vr-role">
+    <div class="emora-vr-section-heading">
+      <h2 id="emora-vr-role">My approach</h2>
+      <p>I brought Meshy, Blender, and AI-assisted scripts into the same creative workflow. The project connected worldbuilding with hands-on 3D work, using different tools to develop the experience of Emora.</p>
+    </div>
+    <div class="emora-vr-cards">
+      <article class="emora-vr-card">
+        <span class="emora-vr-eyebrow">Meshy</span>
+        <h3>AI-assisted 3D creation</h3>
+        <p>Meshy was part of my process for creating 3D assets and translating ideas for Emora into digital forms.</p>
+      </article>
+      <article class="emora-vr-card">
+        <span class="emora-vr-eyebrow">Blender</span>
+        <h3>Working in three dimensions</h3>
+        <p>I used Blender as part of the 3D workflow, bringing hands-on making into the development of the world.</p>
+      </article>
+      <article class="emora-vr-card">
+        <span class="emora-vr-eyebrow">AI-assisted scripts</span>
+        <h3>Connecting design and code</h3>
+        <p>AI-assisted scripting supported the technical side of the project alongside the visual work in Meshy and Blender.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="emora-vr-section" aria-labelledby="emora-vr-result">
+    <div class="emora-vr-section-heading">
+      <h2 id="emora-vr-result">The experience</h2>
+      <p>The walkthrough above documents the World of Emora VR Experience. It adds a spatial expression to a world I have also explored through an oracle deck and a physical diorama.</p>
+    </div>
+    <nav class="emora-vr-related" aria-label="Related Emora projects">
+      <a href="#emora">The World of Emora Oracle Deck</a>
+      <a href="#emora-diorama">The World of Emora Diorama</a>
+    </nav>
+  </section>
+</article>
