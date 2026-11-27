@@ -7,6 +7,9 @@ const mobileNavigationOverlay = document.querySelector(".mobile-nav-overlay");
 const siteFooter = document.querySelector(".site-footer");
 const mobileNavigationQuery = window.matchMedia("(max-width: 850px)");
 let pageLoadRequest = 0;
+// Bump this revision when publishing changes to page fragments.
+const pageRevision = "2026-11-27-performance";
+const pageContentCache = new Map();
 let homeRibbonController = null;
 let toastTimer = null;
 
@@ -196,14 +199,16 @@ async function loadPage(pageName, { focusContent = false } = {}) {
         contentArea.setAttribute("aria-busy", "true");
         contentArea.innerHTML = '<p role="status">Loading...</p>';
 
-        const pageUrl = `${encodeURI(pagePath)}?v=${Date.now()}`;
-        const response = await fetch(pageUrl, { cache: "no-store" });
-
-        if (!response.ok) {
-            throw new Error(`Could not load ${pagePath}`);
+        let pageContent = pageContentCache.get(pagePath);
+        if (pageContent === undefined) {
+            const pageUrl = `${encodeURI(pagePath)}?v=${pageRevision}`;
+            const response = await fetch(pageUrl);
+            if (!response.ok) {
+                throw new Error(`Could not load ${pagePath}`);
+            }
+            pageContent = await response.text();
+            pageContentCache.set(pagePath, pageContent);
         }
-
-        const pageContent = await response.text();
 
         if (requestId !== pageLoadRequest) {
             return;
@@ -352,7 +357,7 @@ function initializeHomeRibbon(root = document) {
     const ribbon = root.querySelector(".home-rainbow-squiggle");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    if (!ribbon || reducedMotionQuery.matches) {
+    if (!ribbon || reducedMotionQuery.matches || window.matchMedia("(hover: none)").matches) {
         return;
     }
 
@@ -395,6 +400,9 @@ function initializeHomeRibbon(root = document) {
         signal: homeRibbonController.signal
     });
 
+    homeRibbonController.signal.addEventListener("abort", () => {
+        if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+    }, { once: true });
     updateRibbon();
 }
 

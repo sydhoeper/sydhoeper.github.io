@@ -676,6 +676,12 @@
         }
 
     }
+    /* Keep the decorative ribbon inexpensive on touch devices. */
+    @media (hover: none), (prefers-reduced-motion: reduce) {
+        .home-page .home-rainbow-squiggle,
+        .home-page .home-rainbow-squiggle path { filter: none; will-change: auto; }
+        .home-rainbow-squiggle .squiggle-halo { display: none; }
+    }
 </style>
 
 <div class="home-page">
@@ -704,7 +710,7 @@
 
     <section class="home-block home-hero" aria-labelledby="home-title">
         <figure class="home-portrait">
-            <img src="images/syd-home-portrait.jpg" alt="Syd Hoeper smiling in a colorful sweater with mountains behind them" loading="eager" decoding="async">
+            <img src="images/web/syd-home-portrait-960.jpg" srcset="images/web/syd-home-portrait-480.jpg 360w, images/web/syd-home-portrait-960.jpg 720w" sizes="(max-width: 1108px) 320px, 440px" alt="Syd Hoeper smiling in a colorful sweater with mountains behind them" loading="eager" fetchpriority="high" decoding="async" width="720" height="960">
         </figure>
 
         <div class="home-hero-copy">
@@ -828,24 +834,24 @@
         </div>
 
         <div class="home-personal-gallery" aria-label="Life beyond design" data-gallery>
-            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-travel" type="button" data-gallery-item>
-                <img src="images/syd-and-carly-traveling.jpeg" width="5712" height="4284" alt="Syd and their partner, Carly, smiling together in front of a waterfall while traveling" loading="lazy" decoding="async">
+            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-travel" type="button" data-gallery-item data-full="images/syd-and-carly-traveling.jpeg">
+                <img src="images/web/syd-and-carly-traveling-960.jpg" srcset="images/web/syd-and-carly-traveling-480.jpg 480w, images/web/syd-and-carly-traveling-960.jpg 960w" sizes="(max-width: 850px) 30vw, 320px" width="5712" height="4284" alt="Syd and their partner, Carly, smiling together in front of a waterfall while traveling" loading="lazy" decoding="async">
             </button>
 
-            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-olive" type="button" data-gallery-item>
-                <img src="images/olive.png" width="2113" height="1511" alt="Olive, Syd’s black cat, lying down with wide curious eyes" loading="lazy" decoding="async">
+            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-olive" type="button" data-gallery-item data-full="images/olive.png">
+                <img src="images/web/olive-960.jpg" srcset="images/web/olive-480.jpg 480w, images/web/olive-960.jpg 960w" sizes="(max-width: 850px) 30vw, 320px" width="2113" height="1511" alt="Olive, Syd’s black cat, lying down with wide curious eyes" loading="lazy" decoding="async">
             </button>
 
-            <button class="home-personal-photo home-personal-photo-house" type="button" data-gallery-item>
-                <img src="images/syd-house.png" width="1268" height="1643" alt="Syd smiling in front of their log cabin in Missoula" loading="lazy" decoding="async">
+            <button class="home-personal-photo home-personal-photo-house" type="button" data-gallery-item data-full="images/syd-house.png">
+                <img src="images/web/syd-house-960.jpg" srcset="images/web/syd-house-480.jpg 370w, images/web/syd-house-960.jpg 741w" sizes="(max-width: 850px) 30vw, 320px" width="1268" height="1643" alt="Syd smiling in front of their log cabin in Missoula" loading="lazy" decoding="async">
             </button>
 
-            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-skiing" type="button" data-gallery-item>
-                <img src="images/syd-skiing.png" width="2147" height="1615" alt="Syd posing on skis above a snowy Montana valley" loading="lazy" decoding="async">
+            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-skiing" type="button" data-gallery-item data-full="images/syd-skiing.png">
+                <img src="images/web/syd-skiing-960.jpg" srcset="images/web/syd-skiing-480.jpg 480w, images/web/syd-skiing-960.jpg 960w" sizes="(max-width: 850px) 30vw, 320px" width="2147" height="1615" alt="Syd posing on skis above a snowy Montana valley" loading="lazy" decoding="async">
             </button>
 
-            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-rollerblading" type="button" data-gallery-item>
-                <img src="images/syd-and-carly-rollerblading.jpeg" width="4896" height="3672" alt="Syd and Carly smiling in helmets while rollerblading together at sunset" loading="lazy" decoding="async">
+            <button class="home-personal-photo home-personal-photo-tile home-personal-photo-rollerblading" type="button" data-gallery-item data-full="images/syd-and-carly-rollerblading.jpeg">
+                <img src="images/web/syd-and-carly-rollerblading-960.jpg" srcset="images/web/syd-and-carly-rollerblading-480.jpg 360w, images/web/syd-and-carly-rollerblading-960.jpg 720w" sizes="(max-width: 850px) 30vw, 320px" width="4896" height="3672" alt="Syd and Carly smiling in helmets while rollerblading together at sunset" loading="lazy" decoding="async">
             </button>
         </div>
 
